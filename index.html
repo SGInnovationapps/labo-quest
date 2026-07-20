@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="なつやすみのタスクをクリアしてキャラクターをそだてよう！こども向けの夏休みタスク管理ゲーム">
-<meta property="og:title" content="🌻 ラボ・クエスト - なつやすみ そだてバトル">
-<meta property="og:description" content="毎日のタスクや宿題をクリアすると、たまごから生まれたキャラがまさかの進化！おひるね好きのライバル「ラボすけ」と競争しながら夏休みを楽しく過ごそう。">
+<meta name="description" content="夏休みのタスクを完了してキャラクターを育てる、小学生向けの夏休みタスク管理ゲーム">
+<meta property="og:title" content="ラボ・クエスト｜夏休み育成バトル">
+<meta property="og:description" content="毎日のタスクと宿題を完了すると、卵から生まれたキャラクターが成長・進化。昼寝好きのライバル「ラボすけ」と競争しながら夏休みを走りきろう。">
 <meta property="og:type" content="website">
-<title>🌻 ラボ・クエスト 🌻</title>
+<title>ラボ・クエスト</title>
 <!-- ===== PWA（iPad ホーム画面追加 対応） ===== -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#3fb9e8">
@@ -36,27 +36,28 @@
 input{user-select:text; -webkit-user-select:text;}
 html,body{margin:0;padding:0;}
 body{
-  font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;
   color:var(--ink);
-  background:linear-gradient(160deg,#bfe9ff 0%,#d8f4e3 45%,#fdf3d8 100%);
+  background:linear-gradient(165deg,#dceefa 0%,#e6f2ea 48%,#f6f1e4 100%);
   min-height:100vh;
   user-select:none;
 }
 /* ===== ルビ ===== */
 ruby{ruby-position:over;}
-ruby rt{font-size:.5em; font-weight:700; color:#7d8a94; letter-spacing:0;}
+ruby rt{font-size:.48em; font-weight:600; color:#8b98a2; letter-spacing:0;}
+/* ルビの高さぶん行間を確保 */
+.task-name,.card h2,.hint,.bar-label,.setup-h,.panel .desc,.panel h2,.battle-hud,.score-strip,.chip,.cal-head,.cal-count{line-height:2.05;}
 /* ===== ヘッダー ===== */
 .hero{
-  background:linear-gradient(120deg,#3fb9e8,#3ec9a7);
-  text-align:center; padding:18px 10px 20px; position:relative;
+  background:linear-gradient(120deg,#3796c4,#38a58c);
+  text-align:center; padding:16px 10px 18px; position:relative;
   box-shadow:0 4px 18px rgba(60,140,160,.25);
 }
 .hero h1{
-  margin:0; color:#fff; font-size:44px; letter-spacing:8px;
-  text-shadow:0 3px 0 rgba(0,90,120,.25);
-  animation:titleBounce 3s ease-in-out infinite;
+  margin:0; color:#fff; font-size:34px; letter-spacing:4px; font-weight:800;
+  text-shadow:0 2px 0 rgba(0,90,120,.22);
 }
-.hero p{margin:6px 0 0; color:#eafcff; font-size:15px; letter-spacing:3px;}
+.hero p{margin:6px 0 0; color:#eafcff; font-size:14px; letter-spacing:2px;}
 @keyframes titleBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .icon-btn{
   position:absolute; top:14px; right:16px; font-size:22px; border:none;
@@ -67,12 +68,12 @@ ruby rt{font-size:.5em; font-weight:700; color:#7d8a94; letter-spacing:0;}
 .wrap{max-width:1180px; margin:0 auto; padding:16px;}
 /* ===== カード ===== */
 .card{
-  background:var(--card); border-radius:22px; padding:18px 20px; margin-bottom:16px;
+  background:var(--card); border-radius:14px; padding:18px 20px; margin-bottom:16px;
   box-shadow:0 6px 20px rgba(90,120,150,.12);
 }
 .card h2{
-  margin:0 0 4px; font-size:19px;
-  border-bottom:3px dashed #cfe6ef; padding-bottom:10px;
+  margin:0 0 4px; font-size:17px; font-weight:800; letter-spacing:.5px;
+  border-bottom:2px solid #e3edf2; padding-bottom:10px;
 }
 /* ===== カレンダー ===== */
 .cal-head{display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:17px;}
@@ -143,15 +144,15 @@ ruby rt{font-size:.5em; font-weight:700; color:#7d8a94; letter-spacing:0;}
 .task-name{font-weight:800; font-size:17px;}
 .task-sub{font-size:12.5px; color:#9aa7b0; margin-top:2px;}
 .task-btn{
-  border:none; color:#fff; font-weight:800; font-size:15px; font-family:inherit;
-  padding:10px 20px; border-radius:999px; cursor:pointer; min-width:96px;
+  border:none; color:#fff; font-weight:800; font-size:14px; font-family:inherit;
+  padding:9px 18px; border-radius:10px; cursor:pointer; min-width:96px;
   box-shadow:0 4px 0 rgba(0,0,0,.14);
   transition:transform .1s, box-shadow .1s, filter .2s;
 }
 .task-btn:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.14);}
 .task-btn.done{filter:grayscale(.55) brightness(1.08); box-shadow:none; cursor:default; transform:none;}
 .task-row.finished .task-name{color:#b6c2cb;}
-.hint{font-size:13.5px; line-height:1.9; color:#5d6b78; background:linear-gradient(140deg,#f2fbf3,#fdf6ec);}
+.hint{font-size:13.5px; color:#5d6b78; background:linear-gradient(140deg,#f2fbf3,#fdf6ec);}
 .hint b{color:#ff8a3d;}
 .hint .k1{color:#3ec06e; font-weight:800;} .hint .k2{color:#4aa3ff; font-weight:800;} .hint .k3{color:#e2574c; font-weight:800;}
 /* ===== ステータス ===== */
@@ -164,12 +165,23 @@ ruby rt{font-size:.5em; font-weight:700; color:#7d8a94; letter-spacing:0;}
 .bar-fill.riv{background:linear-gradient(90deg,#9f8fef,#7b6cd9);}
 .bar-val{width:100px; font-size:13px; font-weight:700; color:#8b95a0; text-align:right;}
 .score-strip{
-  margin-top:10px; background:linear-gradient(90deg,#fff6d8,#ffefc2);
-  border-radius:14px; text-align:center; padding:10px; font-weight:800; color:#c98a1e; font-size:16px;
+  margin-top:10px; background:linear-gradient(90deg,#fbf3de,#f7ecd2);
+  border-radius:10px; text-align:center; padding:10px; font-weight:800; color:#b07f22; font-size:15px;
+}
+/* ライバルのふきだし（ルビを出すためHTMLで描画） */
+.riv-speech{
+  position:absolute; right:5%; bottom:40%; max-width:46%;
+  background:#fff; border-radius:10px; padding:7px 14px;
+  font-size:14px; font-weight:700; color:#4a5a66; line-height:1.9;
+  box-shadow:0 3px 12px rgba(0,0,0,.14); display:none;
+}
+.riv-speech:after{
+  content:""; position:absolute; bottom:-8px; left:22px;
+  border:8px solid transparent; border-top-color:#fff; border-bottom:none;
 }
 /* ===== シーン ===== */
 .scene-card{
-  border-radius:22px; overflow:hidden; position:relative;
+  border-radius:14px; overflow:hidden; position:relative;
   box-shadow:0 6px 20px rgba(90,120,150,.15); background:#cdeffa;
 }
 #scene{display:block; width:100%; height:auto;}
@@ -197,10 +209,10 @@ ruby rt{font-size:.5em; font-weight:700; color:#7d8a94; letter-spacing:0;}
 /* ===== トースト ===== */
 #toast{
   position:fixed; left:50%; top:80px; transform:translateX(-50%) scale(0);
-  background:#fff; border-radius:999px; padding:12px 30px; font-weight:900; font-size:19px;
-  box-shadow:0 8px 30px rgba(0,0,0,.2); z-index:950; color:#ff7043;
+  background:#fff; border-radius:12px; padding:12px 26px; font-weight:800; font-size:17px;
+  box-shadow:0 8px 30px rgba(0,0,0,.2); z-index:950; color:#e2653c;
   transition:transform .35s cubic-bezier(.2,1.5,.4,1);
-  pointer-events:none; white-space:nowrap;
+  pointer-events:none; white-space:normal; text-align:center; max-width:88vw; line-height:2;
 }
 #toast.show{transform:translateX(-50%) scale(1);}
 /* ===== オーバーレイ ===== */
@@ -213,19 +225,19 @@ ruby rt{font-size:.5em; font-weight:700; color:#7d8a94; letter-spacing:0;}
 .overlay.hidden{display:none;}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .panel{
-  background:linear-gradient(160deg,#f2fbff,#fff8ec); border-radius:26px;
+  background:linear-gradient(160deg,#f6fbfd,#fdf9f1); border-radius:18px;
   width:min(760px,96vw); padding:22px; text-align:center; position:relative;
   box-shadow:0 20px 60px rgba(0,0,0,.35);
   animation:popIn .4s cubic-bezier(.2,1.6,.4,1);
   max-height:96vh; overflow-y:auto;   /* ひくい画面でも スクロールで ぜんぶ見える */
 }
 @keyframes popIn{from{transform:scale(.6); opacity:0}to{transform:scale(1); opacity:1}}
-.panel h2{font-size:26px; margin:4px 0 10px; border:none; color:#ff7043; letter-spacing:2px;}
+.panel h2{font-size:22px; margin:4px 0 10px; border:none; color:#e2653c; letter-spacing:1px; font-weight:800;}
 .panel .desc{font-size:15px; color:#5d6b78; margin-bottom:10px; line-height:1.7;}
 .big-btn{
-  border:none; font-family:inherit; font-weight:900; font-size:24px; color:#fff;
-  background:linear-gradient(140deg,#ff9558,#ff5b7f); border-radius:999px;
-  padding:18px 54px; cursor:pointer; box-shadow:0 6px 0 #d64a68; letter-spacing:3px;
+  border:none; font-family:inherit; font-weight:800; font-size:19px; color:#fff;
+  background:linear-gradient(140deg,#f28a54,#e8577a); border-radius:12px;
+  padding:15px 40px; cursor:pointer; box-shadow:0 4px 0 #c74763; letter-spacing:1px;
   transition:transform .08s, box-shadow .08s; margin-top:12px;
 }
 .big-btn:active{transform:translateY(5px); box-shadow:0 1px 0 #d64a68;}
@@ -345,7 +357,7 @@ ruby rt{font-size:.5em; font-weight:700; color:#7d8a94; letter-spacing:0;}
 }
 .add-btn:hover{background:#e5f4ff;}
 .emoji-palette{
-  position:fixed; z-index:850; background:#fff; border-radius:18px;
+  position:fixed; z-index:850; background:#fff; border-radius:14px;
   box-shadow:0 12px 50px rgba(0,0,0,.35); padding:14px;
   display:grid; grid-template-columns:repeat(auto-fill,46px); gap:5px;
   width:min(92vw,388px); justify-content:center;
@@ -383,15 +395,15 @@ footer{height:60px;}
 </head>
 <body>
 <header class="hero">
-  <h1>🌻 ラボ・クエスト 🌻</h1>
-  <p>なつやすみ そだてバトル</p>
-  <button id="muteBtn" class="icon-btn" title="おと">🔊</button>
-  <button id="setupBtn" class="icon-btn" style="right:70px" title="タスクせってい">⚙️</button>
+  <h1>ラボ・クエスト</h1>
+  <p><ruby>夏休<rt>なつやす</rt></ruby>み<ruby>育成<rt>いくせい</rt></ruby>バトル</p>
+  <button id="muteBtn" class="icon-btn" title="音">🔊</button>
+  <button id="setupBtn" class="icon-btn" style="right:70px" title="設定">⚙️</button>
 </header>
 
 <main class="wrap">
   <section class="card">
-    <div class="cal-head"><span>🗓️ なつやすみカレンダー</span><span id="todayLabel"></span></div>
+    <div class="cal-head"><span><ruby>夏休<rt>なつやす</rt></ruby>みカレンダー</span><span id="todayLabel"></span></div>
     <div class="cal-strip" id="calStrip"></div>
     <div class="cal-count" id="calCount"></div>
   </section>
@@ -399,40 +411,41 @@ footer{height:60px;}
   <div class="cols">
     <div class="col-left">
       <section class="card">
-        <h2>📅 きょうのタスク</h2>
+        <h2><ruby>今日<rt>きょう</rt></ruby>のタスク</h2>
         <div id="dailyList"></div>
       </section>
       <section class="card">
-        <h2>📚 なつやすみのしゅくだい</h2>
+        <h2><ruby>夏休<rt>なつやす</rt></ruby>みの<ruby>宿題<rt>しゅくだい</rt></ruby></h2>
         <div id="hwList"></div>
       </section>
       <section class="card hint">
-        🐛 <span class="k1">タスクをやると せいちょうするよ！</span><br>
-        😴 いっしょにくらしている「ラボすけ」は <span class="k2">おひるね</span>がすきだよ<br>
-        ⚔️ しんかのときに<span class="k3">バトル発生</span>！さいきょうキングをめざして「ラボすけ」ときょうそうだ！
+        <span class="k1">タスクを<ruby>完了<rt>かんりょう</rt></ruby>すると、キャラクターが<ruby>成長<rt>せいちょう</rt></ruby>します。</span><br>
+        <ruby>同居<rt>どうきょ</rt></ruby>しているライバル「ラボすけ」は<span class="k2"><ruby>昼寝<rt>ひるね</rt></ruby></span>が<ruby>好<rt>す</rt></ruby>きです。<br>
+        <ruby>進化<rt>しんか</rt></ruby>のたびに<span class="k3">バトルが<ruby>発生<rt>はっせい</rt></ruby></span>。<ruby>最強<rt>さいきょう</rt></ruby>を<ruby>目指<rt>めざ</rt></ruby>してラボすけと<ruby>競争<rt>きょうそう</rt></ruby>しよう。
       </section>
     </div>
 
     <div class="col-right">
       <section class="card">
         <div class="bar-row">
-          <div class="bar-label me">🐛 <span id="meStageName">たまご</span></div>
+          <div class="bar-label me"><span id="meStageName"><ruby>卵<rt>たまご</rt></ruby></span></div>
           <div class="bar-track"><div class="bar-fill me" id="meBar"></div></div>
           <div class="bar-val" id="meBarVal"></div>
         </div>
         <div class="bar-row">
-          <div class="bar-label riv">🌱 <span id="rivStageName">いもむし</span></div>
+          <div class="bar-label riv"><span id="rivStageName">イモムシ</span></div>
           <div class="bar-track"><div class="bar-fill riv" id="rivBar"></div></div>
           <div class="bar-val">ラボすけ</div>
         </div>
-        <div class="score-strip" id="scoreStrip">🏆 きみ 0 - 0 ラボすけ</div>
+        <div class="score-strip" id="scoreStrip"><ruby>自分<rt>じぶん</rt></ruby> 0 - 0 ラボすけ</div>
       </section>
 
       <section class="scene-card">
         <svg id="scene" viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg"></svg>
-        <div class="chip me">きみ</div>
-        <div class="chip status" id="meChip">💪 がんばってる！</div>
-        <div class="chip natsuo-name" id="natsuoChip">🌱 ラボすけ</div>
+        <div class="chip me"><ruby>自分<rt>じぶん</rt></ruby></div>
+        <div class="chip status" id="meChip"></div>
+        <div class="chip natsuo-name" id="natsuoChip">ラボすけ</div>
+        <div class="riv-speech" id="rivSpeech"></div>
       </section>
     </div>
   </div>
@@ -460,10 +473,10 @@ const EMOJI_COLORS={
 const EMOJIS=Object.keys(EMOJI_COLORS);
 function colorOf(e){ return EMOJI_COLORS[e]||"#7bc86c"; }
 const STAGES = [
-  {name:"たまご",                     min:0},
-  {name:"いもむし",                   min:5},
-  {name:"せみ",                       min:12},
-  {name:"くわがた",                   min:20},
+  {name:"卵{たまご}",                 min:0},
+  {name:"イモムシ",                   min:5},
+  {name:"セミ",                       min:12},
+  {name:"クワガタ",                   min:20},
   {name:"ギラファノコギリクワガタ",   min:29},
   {name:"コーカサスオオカブト",       min:40},
 ];
@@ -485,8 +498,8 @@ function defaultState(){
     ],
     hwDef:[
       {id:"drill",  name:"夏休{なつやす}みドリル", emoji:"🍇", max:20, unit:"ページ", btn:"+1ページ"},
-      {id:"kenkyu", name:"自由研究{じゆうけんきゅう}", emoji:"🍑", max:5,  unit:"かい",   btn:"+1かい"},
-      {id:"dokusho",name:"読書{どくしょ}",         emoji:"🥝", max:0,  unit:"さつ",   btn:"+1さつ"},   /* max 0 = むげん */
+      {id:"kenkyu", name:"自由研究{じゆうけんきゅう}", emoji:"🍑", max:5,  unit:"回",   btn:"+1回"},
+      {id:"dokusho",name:"読書{どくしょ}",         emoji:"🥝", max:0,  unit:"冊",   btn:"+1冊"},   /* max 0 = 制限なし */
     ],
     segs:[], stageIdx:0, evoAt:0,
     natsuoSegs:[], natsuoStageIdx:0, natsuoEvoAt:0,
@@ -554,10 +567,19 @@ const SFX = {
 };
 $("#muteBtn").addEventListener("click",()=>{ S.muted=!S.muted; $("#muteBtn").textContent=S.muted?"🔇":"🔊"; save(); });
 
+/* ---------- ルビ変換 ----------
+   「漢字{よみ}」→ <ruby>漢字<rt>よみ</rt></ruby>
+   rb() … 自前のHTMLテンプレート用（エスケープなし）
+   rubi() … ユーザー入力を含む文字列用（エスケープあり）      */
+function rb(s){
+  return String(s).replace(/([\u3005\u4E00-\u9FFF\uF900-\uFAFF]+)\{([^{}]+)\}/g,
+    "<ruby>$1<rt>$2</rt></ruby>");
+}
+
 /* ---------- トースト・紙吹雪 ---------- */
 let toastTimer=null;
 function toast(msg, ms){
-  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  const t=$("#toast"); t.innerHTML=rubi(msg); t.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"), ms||1800);
 }
 function confetti(n){
@@ -592,11 +614,11 @@ function renderCalendar(){
     strip.appendChild(cell);
   }
   const t=new Date();
-  $("#todayLabel").textContent="きょう："+(t.getMonth()+1)+"/"+t.getDate()+"（"+wds[t.getDay()]+"）";
+  $("#todayLabel").innerHTML=rb("今日{きょう}：")+(t.getMonth()+1)+"/"+t.getDate()+"（"+wds[t.getDay()]+"）";
   const diff=Math.ceil((VS-today)/86400000);
-  if(diff>0) $("#calCount").innerHTML="なつやすみまで あと <b>"+diff+"にち</b>";
-  else if(today<=VE){ const n=Math.floor((today-VS)/86400000)+1; $("#calCount").innerHTML="なつやすみ <b>"+n+"にちめ</b>！たのしもう☀️"; }
-  else $("#calCount").innerHTML="なつやすみ、おつかれさま！🎉";
+  if(diff>0) $("#calCount").innerHTML=rb("夏休{なつやす}みまで あと <b>"+diff+"日{にち}</b>");
+  else if(today<=VE){ const n=Math.floor((today-VS)/86400000)+1; $("#calCount").innerHTML=rb("夏休{なつやす}み <b>"+n+"日目{にちめ}</b>"); }
+  else $("#calCount").innerHTML=rb("夏休{なつやす}みは終了{しゅうりょう}。おつかれさま。");
 }
 
 /* ---------- タスクUI ---------- */
@@ -607,11 +629,12 @@ function renderTasks(){
     const row=document.createElement("div");
     row.className="task-row"+(done?" finished":"");
     row.innerHTML='<div class="task-emoji">'+t.emoji+'</div>'+
-      '<div class="task-info"><div class="task-name">'+rubi(t.name)+'</div><div class="task-sub">'+(done?"きょう できた！⭐":"きょう まだ")+'</div></div>';
+      '<div class="task-info"><div class="task-name">'+rubi(t.name)+'</div><div class="task-sub">'+
+      rb(done?"今日{きょう}は完了{かんりょう}":"今日{きょう}はまだ")+'</div></div>';
     const btn=document.createElement("button");
     btn.className="task-btn"+(done?" done":"");
     btn.style.background=colorOf(t.emoji);
-    btn.textContent=done?"できた⭐":"やった！";
+    btn.innerHTML=rb(done?"済{す}み":"完了{かんりょう}");
     if(!done) btn.addEventListener("click",()=>completeDaily(t,btn));
     row.appendChild(btn); list.appendChild(row);
   });
@@ -623,7 +646,7 @@ function renderTasks(){
     const done=!unlimited && v>=h.max;
     const row=document.createElement("div");
     row.className="task-row"+(done?" finished":"");
-    const sub = unlimited ? v+" "+esc(h.unit)+"（♾️むげん）" : v+" / "+h.max+" "+esc(h.unit)+(done?"　ぜんぶできた！🎉":"");
+    const sub = unlimited ? v+" "+esc(h.unit)+rb("（制限{せいげん}なし）") : v+" / "+h.max+" "+esc(h.unit)+rb(done?"　"+"達成{たっせい}":"");
     const bar = unlimited ? "" :
       '<div class="mini-track"><div class="mini-fill" style="width:'+Math.min(100,Math.round(v/h.max*100))+'%;background:'+colorOf(h.emoji)+'"></div></div>';
     row.innerHTML='<div class="task-emoji">'+h.emoji+'</div>'+
@@ -631,7 +654,7 @@ function renderTasks(){
     const btn=document.createElement("button");
     btn.className="task-btn"+(done?" done":"");
     btn.style.background=colorOf(h.emoji);
-    btn.textContent=done?"かんりょう":("+1"+h.unit);
+    btn.innerHTML=done?rb("達成{たっせい}"):esc("+1"+h.unit);
     if(!done) btn.addEventListener("click",()=>completeHomework(h,btn));
     row.appendChild(btn); hw.appendChild(row);
   });
@@ -643,7 +666,7 @@ function completeDaily(t,btn){
   eatFood(t.emoji, colorOf(t.emoji), btn);
   if(S.tasksDef.every(x=>S.daily[x.id])){
     S.stamps[todayStr()]=true;
-    setTimeout(()=>{ toast("🌻 きょうのタスク ぜんぶクリア！すごい！！",2600); confetti(70); SFX.win(); renderCalendar(); },1100);
+    setTimeout(()=>{ toast("今日{きょう}のタスクをすべて完了{かんりょう}！",2600); confetti(70); SFX.win(); renderCalendar(); },1100);
   }
   save(); renderTasks();
 }
@@ -690,8 +713,8 @@ function addSegment(color){
     S.natsuoEvoAt=S.natsuoSegs.length;
     const nm=STAGES[S.natsuoStageIdx].name;
     const msg = S.natsuoStageIdx>stageFor(S.segs.length)
-      ? "😲 ラボすけが さきに "+nm+" になった！はやい！！"
-      : "🌱 ラボすけも "+nm+" に しんかした（サボりながら…）";
+      ? "ラボすけが先{さき}に「"+nm+"」へ進化{しんか}した"
+      : "ラボすけも「"+nm+"」へ進化{しんか}した（サボりながら…）";
     setTimeout(()=>{ toast(msg,2600); SFX.sparkle(); renderScene(); },1300);
   }
   save();
@@ -716,10 +739,10 @@ function checkFinale(){
 /* ---------- バー ---------- */
 function renderBars(){
   const n=S.segs.length, idx=S.stageIdx;
-  $("#meStageName").textContent=STAGES[idx].name;
-  $("#rivStageName").textContent=STAGES[S.natsuoStageIdx].name;
+  $("#meStageName").innerHTML=rubi(STAGES[idx].name);
+  $("#rivStageName").innerHTML=rubi(STAGES[S.natsuoStageIdx].name);
   if(idx>=STAGES.length-1){
-    $("#meBar").style.width="100%"; $("#meBarVal").textContent="👑 キング！";
+    $("#meBar").style.width="100%"; $("#meBarVal").innerHTML=rb("最強{さいきょう}");
   }else{
     const cur=STAGES[idx].min, nxt=STAGES[idx+1].min;
     const p=Math.max(0,Math.min(1,(n-cur)/(nxt-cur)));
@@ -732,12 +755,12 @@ function renderBars(){
     const cur=STAGES[ri].min, nxt=STAGES[ri+1].min;
     $("#rivBar").style.width=(Math.max(0,Math.min(1,(rn-cur)/(nxt-cur)))*100)+"%";
   }
-  $("#scoreStrip").textContent="🏆 きみ "+S.score.me+" - "+S.score.riv+" ラボすけ";
+  $("#scoreStrip").innerHTML=rb("自分{じぶん} "+S.score.me+" - "+S.score.riv+" ラボすけ");
 }
 
 /* ---------- リセット ---------- */
 $("#resetBtn").addEventListener("click",()=>{
-  if(confirm("さいしょから やりなおしますか？（データが きえます）")){
+  if(confirm("最初からやり直しますか？（記録は消えます）")){
     localStorage.removeItem(KEY); location.reload();
   }
 });
@@ -866,7 +889,7 @@ function creatureSVG(stageIdx, colors, recent, gid, sleeping){
 }
 
 /* ---------- シーン ---------- */
-const NATSUO_LINES=["ねむい〜…","きょうは やすみ〜","あとで やる〜","きみ がんばるねえ","はらへった…","ひるねが いちばん！","あついから むり〜"];
+const NATSUO_LINES=["眠{ねむ}い…","今日{きょう}は休{やす}み","あとでやる","よく続{つづ}くね","お腹{なか}すいた","昼寝{ひるね}が一番{いちばん}","暑{あつ}くて無理{むり}"];
 let natsuoMood="sleep", natsuoLine="", meCheer=false;
 
 /* ---- RPG風ピクセルアート背景（10pxグリッド） ---- */
@@ -941,7 +964,7 @@ function sceneStatics(){
   s+=pxFlower(150,"#ff6b81")+pxFlower(480,"#ffd93d")+pxFlower(620,"#ff9f43")+pxFlower(940,"#e493ff");
   /* かんばん（テキストは中におさめる） */
   s+=pxr(374,504,12,52,"#8b5a2b")+pxr(324,474,112,36,"#a06a35")+pxr(328,478,104,28,"#e8c9a4");
-  s+='</g><text x="380" y="498" font-size="14" font-weight="800" fill="#5d3a1a" text-anchor="middle">なつやすみ村</text>';
+  s+='</g><text x="380" y="498" font-size="14" font-weight="800" fill="#5d3a1a" text-anchor="middle">夏休み村</text>';
   return s;
 }
 function renderScene(popNew){
@@ -956,14 +979,9 @@ function renderScene(popNew){
     ? '<g font-weight="900" fill="#5a7de0" font-size="26">'+
       '<text class="zzz" x="800" y="440">z</text><text class="zzz z2" x="812" y="432" font-size="32">Z</text><text class="zzz z3" x="826" y="424" font-size="38">Z</text></g>'
     : "";
-  let bubble="";
-  if(!sleeping && natsuoLine){
-    const wdt=Math.min(natsuoLine.length*18+30, 360);
-    const bx=Math.min(700, 985-wdt);   // 画面から はみださない
-    bubble='<g><rect x="'+bx+'" y="352" rx="14" width="'+wdt+'" height="42" fill="#fff" stroke="#dfe8ee" stroke-width="2"/>'+
-      '<path d="M765 393 l8 16 l8 -16 z" fill="#fff"/>'+
-      '<text x="'+(bx+wdt/2)+'" y="380" font-size="16" font-weight="800" fill="#5a6b78" text-anchor="middle">'+natsuoLine+'</text></g>';
-  }
+  const spEl=$("#rivSpeech");
+  if(!sleeping && natsuoLine){ spEl.innerHTML=rubi(natsuoLine); spEl.style.display="block"; }
+  else spEl.style.display="none";
   const recMe=S.segs.slice(S.evoAt), recRiv=S.natsuoSegs.slice(S.natsuoEvoAt);
   layer.innerHTML =
     '<g id="meG" transform="translate(300,556)"><g class="bob'+(popNew?" pop-seg":"")+'" style="transform-box:fill-box;transform-origin:center bottom;">'+
@@ -971,16 +989,16 @@ function renderScene(popNew){
     '<g id="rivG" transform="translate(760,556)"><g class="bob" style="animation-delay:1.2s;transform-box:fill-box;transform-origin:center bottom;"><g transform="scale(-1,1)">'+
       creatureSVG(S.natsuoStageIdx, S.natsuoSegs, recRiv, "gRiv", sleeping)+'</g>'+
       '<text x="-6" y="-'+(natsuoHeadY())+'" font-size="24">🍃</text></g></g>'+
-    zz+bubble;
-  $("#natsuoChip").textContent = sleeping ? "💤 ラボすけ（おひるね中）" : "🌱 ラボすけ";
-  $("#meChip").textContent = "💪 "+STAGES[S.stageIdx].name+"（"+S.segs.length+"たべた）";
+    zz;
+  $("#natsuoChip").innerHTML = rb(sleeping ? "ラボすけ（昼寝中{ひるねちゅう}）" : "ラボすけ");
+  $("#meChip").innerHTML = rubi(STAGES[S.stageIdx].name)+rb("（"+S.segs.length+"個{こ}食{た}べた）");
   // ラボすけタップで起こす
   const riv=svg.querySelector("#rivG");
   if(riv){ riv.style.cursor="pointer"; riv.addEventListener("click",()=>{
-    if(natsuoMood==="sleep"){ natsuoMood="idle"; natsuoLine="はっ！おきてるよ！？"; SFX.tick(); renderScene(); }
+    if(natsuoMood==="sleep"){ natsuoMood="idle"; natsuoLine="起{お}きてるよ…！"; SFX.tick(); renderScene(); }
   }); }
   const me=svg.querySelector("#meG");
-  if(me){ me.style.cursor="pointer"; me.addEventListener("click",()=>{ SFX.jump(); toast("えへへ！🎵",900); }); }
+  if(me){ me.style.cursor="pointer"; me.addEventListener("click",()=>{ SFX.jump(); toast("元気{げんき}いっぱい",900); }); }
 }
 function natsuoHeadY(){
   const i=S.natsuoStageIdx;
@@ -1010,12 +1028,12 @@ function showEvolution(newIdx){
   const ov=$("#overlay"); ov.classList.remove("hidden");
   const oldIdx=S.stageIdx;
   const isHatch = oldIdx===0;
-  ov.innerHTML='<div class="panel">'+
-    '<h2>'+(isHatch?"…？ たまごが うごいてる！":"…！？ からだが ひかりだした！")+'</h2>'+
+  ov.innerHTML=rb('<div class="panel">'+
+    '<h2>'+(isHatch?"卵{たまご}が動{うご}いている…？":"体{からだ}が光{ひか}り出{だ}した…！")+'</h2>'+
     '<div class="evo-stage"><div class="evo-flash" id="evoFlash"></div>'+
     '<svg id="evoSvg" viewBox="-260 -300 520 320" width="440" height="270" class="evo-creature"></svg></div>'+
     '<div class="evo-name" id="evoName" style="visibility:hidden"></div>'+
-    '<button class="big-btn" id="evoBtn" style="visibility:hidden">やったー！</button></div>';
+    '<button class="big-btn" id="evoBtn" style="visibility:hidden">次{つぎ}へ</button></div>');
   const svgEl=$("#evoSvg");
   svgEl.innerHTML='<g transform="translate(0,-10)">'+creatureSVG(oldIdx,S.segs,S.segs.slice(S.evoAt),"gEvo",false)+'</g>';
   svgEl.classList.add("evo-shake");
@@ -1028,7 +1046,7 @@ function showEvolution(newIdx){
       svgEl.innerHTML='<g transform="translate(0,-10)" class="pop-seg">'+creatureSVG(newIdx,S.segs,[],"gEvo2",false)+'</g>';
       const nm=$("#evoName");
       nm.style.visibility="visible";
-      nm.textContent=(newIdx>=2?"まさか！？ ":"")+STAGES[newIdx].name+(isHatch?" が うまれた！":" に しんかした！！");
+      nm.innerHTML=rb("「")+rubi(STAGES[newIdx].name)+rb("」"+(isHatch?"が誕生{たんじょう}！":"へ進化{しんか}！"));
       for(let i=0;i<10;i++){
         const sp=document.createElement("div"); sp.className="sparkle"; sp.textContent="✨";
         sp.style.left=(15+Math.random()*70)+"%"; sp.style.top=(15+Math.random()*60)+"%";
@@ -1048,9 +1066,9 @@ function checkMoreStageUp(){   // 一気に2段階あがる場合に対応
 
 /* ================= バトルシステム ================= */
 const BATTLE_META={
-  race:{title:"🏁 かけっこレース", desc:"ボタンを れんだして はしれ！<br>ゴールの はたに さきに ついたら かち！"},
-  leaf:{title:"🍃 はっぱ早ぐい対決", desc:"おちてくる はっぱを タップして たべよう！<br>ラボすけより たくさん たべたら かち！"},
-  jump:{title:"🪨 ジャンプ対決", desc:"いわが きたら ボタンで ジャンプ！<br>ラボすけより おおく とびこえたら かち！"},
+  race:{title:"かけっこレース", desc:"ボタンを連打{れんだ}して走{はし}る。<br>先{さき}にゴールへ着{つ}いたら勝{か}ち。"},
+  leaf:{title:"葉{は}っぱ早食{はやぐ}い対決{たいけつ}", desc:"落{お}ちてくる葉{は}をタップして食{た}べる。<br>ラボすけより多{おお}く食{た}べたら勝{か}ち。"},
+  jump:{title:"ジャンプ対決{たいけつ}", desc:"岩{いわ}が来{き}たらボタンでジャンプ。<br>ラボすけより多{おお}く跳{と}び越{こ}えたら勝{か}ち。"},
 };
 function miniCreature(stageIdx, colors, recent, gid, w){
   const cs=colors.slice(-6);
@@ -1066,15 +1084,15 @@ function clearBattle(){ battleTimers.forEach(clearTimeout); battleTimers=[]; can
 function showBattleIntro(type, battleNo, newIdx){
   const ov=$("#overlay"); ov.classList.remove("hidden");
   const m=BATTLE_META[type];
-  ov.innerHTML='<div class="panel">'+
-    '<h2>⚔️ バトル発生！ '+m.title+'</h2>'+
-    '<div class="desc">レベルアップのちからだめし！ラボすけが「やるときは やるよ〜」と おきてきた！<br>'+m.desc+'</div>'+
+  ov.innerHTML=rb('<div class="panel">'+
+    '<h2>バトル発生{はっせい}｜'+m.title+'</h2>'+
+    '<div class="desc">進化{しんか}の前{まえ}の力試{ちからだめ}し。ラボすけが「やるときはやる」と起{お}きてきた。<br>'+m.desc+'</div>'+
     '<div style="display:flex;justify-content:center;gap:40px;align-items:flex-end;margin:6px 0;">'+
-      '<div>'+miniMe("gBm",110)+'<div style="font-weight:900;color:#e2574c">きみ</div></div>'+
-      '<div style="font-size:30px;font-weight:900;color:#ff9f43;padding-bottom:30px;">VS</div>'+
-      '<div>'+miniRiv("gBn",110)+'<div style="font-weight:900;color:#7b6cd9">ラボすけ</div></div>'+
+      '<div>'+miniMe("gBm",110)+'<div style="font-weight:800;color:#e2574c">自分{じぶん}</div></div>'+
+      '<div style="font-size:24px;font-weight:800;color:#e08a2e;padding-bottom:30px;">VS</div>'+
+      '<div>'+miniRiv("gBn",110)+'<div style="font-weight:800;color:#7b6cd9">ラボすけ</div></div>'+
     '</div>'+
-    '<button class="big-btn" id="btlStart">スタート！</button></div>';
+    '<button class="big-btn" id="btlStart">スタート</button></div>');
   $("#btlStart").addEventListener("click",()=>{
     SFX.tick();
     if(type==="race") runRace(battleNo,newIdx);
@@ -1083,7 +1101,7 @@ function showBattleIntro(type, battleNo, newIdx){
   });
 }
 function speech(box,x,y,msg,ms){
-  const s=document.createElement("div"); s.className="speech"; s.textContent=msg;
+  const s=document.createElement("div"); s.className="speech"; s.innerHTML=rubi(msg);
   s.style.left=x; s.style.top=y; box.appendChild(s);
   bTimeout(()=>s.remove(), ms||1600);
 }
@@ -1099,14 +1117,14 @@ function countdown(box,cb){
 /* ---------- かけっこレース ---------- */
 function runRace(battleNo,newIdx){
   const ov=$("#overlay");
-  ov.innerHTML='<div class="panel"><h2>🏁 かけっこレース！</h2>'+
+  ov.innerHTML=rb('<div class="panel"><h2>かけっこレース</h2>'+
     '<div class="stage-box" id="btlBox">'+
       '<div class="lane-line" style="top:46%"></div>'+
       '<div class="goal-flag" style="top:6%">🚩</div><div class="goal-flag" style="top:52%">🚩</div>'+
       '<div class="runner" id="rMe" style="left:2%;top:8%;">'+miniMe("gRm",84)+'</div>'+
       '<div class="runner" id="rRiv" style="left:2%;top:54%;">'+miniRiv("gRr",84)+'</div>'+
     '</div>'+
-    '<button class="big-btn" id="dashBtn" disabled style="opacity:.5">はしる！！（れんだ）</button></div>';
+    '<button class="big-btn" id="dashBtn" disabled style="opacity:.5">走{はし}る（連打{れんだ}）</button></div>');
   const box=$("#btlBox"), me=$("#rMe"), riv=$("#rRiv"), btn=$("#dashBtn");
   let mePos=2, rivPos=2, meV=0, running=false, napping=false, dashed=false, ended=false;
   const GOAL=82;
@@ -1122,9 +1140,9 @@ function runRace(battleNo,newIdx){
     // ラボすけの作戦
     if(battleNo!==1){
       bTimeout(()=>{ napping=true; riv.classList.remove("run-anim");
-        speech(box,(rivPos+4)+"%","44%","ちょっと きゅうけい…zzz",3200); },2800);
+        speech(box,(rivPos+4)+"%","44%","少{すこ}し休憩{きゅうけい}…zzz",3200); },2800);
       bTimeout(()=>{ napping=false; riv.classList.add("run-anim");
-        speech(box,(rivPos+4)+"%","44%","はっ！ねてた！",1400); },6300);
+        speech(box,(rivPos+4)+"%","44%","寝{ね}ていた…！",1400); },6300);
     }
     function frame(now){
       if(ended) return;
@@ -1135,7 +1153,7 @@ function runRace(battleNo,newIdx){
       if(napping) rv=0;
       rivPos+=rv*dt;
       if(battleNo===1 && mePos>48){
-        if(!dashed){ dashed=true; speech(box,(rivPos+4)+"%","44%","まさかの ほんき！！",2000); SFX.go(); }
+        if(!dashed){ dashed=true; speech(box,(rivPos+4)+"%","44%","まさかの本気{ほんき}…！",2000); SFX.go(); }
         rivPos=Math.max(rivPos, mePos+4);   // 初回はぜったい勝てない
       }
       me.style.left=Math.min(mePos,GOAL)+"%";
@@ -1154,12 +1172,12 @@ function runRace(battleNo,newIdx){
 /* ---------- はっぱ早ぐい ---------- */
 function runLeaf(battleNo,newIdx){
   const ov=$("#overlay");
-  ov.innerHTML='<div class="panel"><h2>🍃 はっぱ早ぐい対決！</h2>'+
+  ov.innerHTML=rb('<div class="panel"><h2>葉{は}っぱ早食{はやぐ}い対決{たいけつ}</h2>'+
     '<div class="stage-box" id="btlBox">'+
       '<div class="runner" style="left:6%;bottom:4px;">'+miniMe("gLm",90)+'</div>'+
       '<div class="runner" id="lRiv" style="right:6%;bottom:4px;">'+miniRiv("gLr",90)+'</div>'+
     '</div>'+
-    '<div class="battle-hud"><span class="me">きみ：<span id="cMe">0</span> まい</span><span class="riv">ラボすけ：<span id="cRiv">0</span> まい</span></div></div>';
+    '<div class="battle-hud"><span class="me">自分{じぶん}：<span id="cMe">0</span> 枚{まい}</span><span class="riv">ラボすけ：<span id="cRiv">0</span> 枚{まい}</span></div></div>');
   const box=$("#btlBox");
   let me=0, riv=0, spawned=0, resolved=0;
   const TOTAL=12;
@@ -1185,8 +1203,8 @@ function runLeaf(battleNo,newIdx){
         const p=(now-t0)/dur;
         if(p>=1){
           eaten=true; leaf.remove(); resolved++;
-          if(Math.random()<0.55){ riv++; $("#cRiv").textContent=riv; speech(box,"72%","54%","むしゃむしゃ",900); SFX.tick(); }
-          else speech(box,"72%","54%","zzz…（たべそこねた）",900);
+          if(Math.random()<0.55){ riv++; $("#cRiv").textContent=riv; speech(box,"72%","54%","もぐもぐ",900); SFX.tick(); }
+          else speech(box,"72%","54%","zzz…（食{た}べ損{そこ}ねた）",900);
           maybeEnd(); return;
         }
         leaf.style.top=(-14+p*92)+"%";
@@ -1205,14 +1223,14 @@ function runLeaf(battleNo,newIdx){
 /* ---------- ジャンプ対決 ---------- */
 function runJump(battleNo,newIdx){
   const ov=$("#overlay");
-  ov.innerHTML='<div class="panel"><h2>🪨 ジャンプ対決！</h2>'+
+  ov.innerHTML=rb('<div class="panel"><h2>ジャンプ対決{たいけつ}</h2>'+
     '<div class="stage-box" id="btlBox">'+
       '<div class="lane-line" style="top:46%"></div>'+
       '<div class="runner" id="jMe" style="left:12%;top:10%;transition:transform .28s cubic-bezier(.3,1.4,.6,1);"><div class="run-anim">'+miniMe("gJm",80)+'</div></div>'+
       '<div class="runner" id="jRiv" style="left:12%;top:56%;transition:transform .28s cubic-bezier(.3,1.4,.6,1);"><div class="run-anim">'+miniRiv("gJr",80)+'</div></div>'+
     '</div>'+
-    '<div class="battle-hud"><span class="me">きみ：<span id="cMe">0</span> かい</span><span class="riv">ラボすけ：<span id="cRiv">0</span> かい</span></div>'+
-    '<button class="big-btn blue" id="jumpBtn">ジャンプ！</button></div>';
+    '<div class="battle-hud"><span class="me">自分{じぶん}：<span id="cMe">0</span> 回{かい}</span><span class="riv">ラボすけ：<span id="cRiv">0</span> 回{かい}</span></div>'+
+    '<button class="big-btn blue" id="jumpBtn">ジャンプ</button></div>');
   const box=$("#btlBox"), meEl=$("#jMe"), rivEl=$("#jRiv"), btn=$("#jumpBtn");
   let meAir=false, meClear=0, rivClear=0, wave=0;
   const WAVES=5;
@@ -1255,9 +1273,9 @@ function runJump(battleNo,newIdx){
         if(!judged && x<=19 && x>=9){
           judged=true;
           if(meAir){ meClear++; $("#cMe").textContent=meClear; SFX.pop(); }
-          else{ SFX.ouch(); meEl.style.filter="brightness(1.6)"; speech(box,"14%","2%","いたっ！",800); bTimeout(()=>meEl.style.filter="",400); }
+          else{ SFX.ouch(); meEl.style.filter="brightness(1.6)"; speech(box,"14%","2%","痛{いた}っ",800); bTimeout(()=>meEl.style.filter="",400); }
           if(!rivFails.has(w)){ rivClear++; $("#cRiv").textContent=rivClear; }
-          else{ speech(box,"14%","48%","ねぼけて つまずいた！",1200); rivEl.style.filter="brightness(1.6)"; bTimeout(()=>rivEl.style.filter="",400); }
+          else{ speech(box,"14%","48%","寝{ね}ぼけて転{ころ}んだ",1200); rivEl.style.filter="brightness(1.6)"; bTimeout(()=>rivEl.style.filter="",400); }
         }
         battleTimers.push(setTimeout(()=>requestAnimationFrame(move),16));
       }
@@ -1273,24 +1291,24 @@ function finishBattle(win, battleNo, newIdx, type){
   const ov=$("#overlay");
   if(win){
     S.score.me++; save(); SFX.win(); confetti(80);
-    ov.innerHTML='<div class="panel"><h2 style="font-size:34px;">🏆 きみの かち！！</h2>'+
-      '<div style="font-size:60px; margin:6px 0;">🎉😆🎉</div>'+
-      '<div class="desc">ラボすけ「つ、つよすぎる…！ ボクは ねる…」<br>しょうりの ちからで しんかが はじまる！！</div>'+
-      '<button class="big-btn" id="nextBtn">しんかへ！</button></div>';
+    ov.innerHTML=rb('<div class="panel"><h2 style="font-size:28px;">勝利{しょうり}！</h2>'+
+      '<div style="font-size:50px; margin:6px 0;">🎉</div>'+
+      '<div class="desc">ラボすけ「強{つよ}すぎる…もう寝{ね}る」<br>勝利{しょうり}の勢{いきお}いで進化{しんか}が始{はじ}まる。</div>'+
+      '<button class="big-btn" id="nextBtn">進化{しんか}へ</button></div>');
     $("#nextBtn").addEventListener("click",()=>{ renderBars(); showEvolution(newIdx); });
   }else if(battleNo===1){
     S.score.riv++; save(); SFX.lose();
-    ov.innerHTML='<div class="panel"><h2 style="color:#7b6cd9;">😲 ラボすけの かち…！</h2>'+
-      '<div style="font-size:60px; margin:6px 0;">😪🏅</div>'+
-      '<div class="desc">ラボすけ「やるときは やるんだよ〜。じゃ、おやすみ…zzz」<br>くやしい〜！！ でも きみの からだは たしかに つよくなってる…！</div>'+
-      '<button class="big-btn blue" id="nextBtn">つぎは まけないぞ！</button></div>';
+    ov.innerHTML=rb('<div class="panel"><h2 style="color:#7b6cd9;">ラボすけの勝{か}ち…！</h2>'+
+      '<div style="font-size:50px; margin:6px 0;">🏅</div>'+
+      '<div class="desc">ラボすけ「やるときはやるんだよ。じゃ、おやすみ…」<br>悔{くや}しい。でも体{からだ}は確実{かくじつ}に強{つよ}くなっている。</div>'+
+      '<button class="big-btn blue" id="nextBtn">次{つぎ}は負{ま}けない</button></div>');
     $("#nextBtn").addEventListener("click",()=>{ renderBars(); showEvolution(newIdx); });
   }else{
     SFX.lose();
-    ov.innerHTML='<div class="panel"><h2 style="color:#4aa3ff;">おしい〜！！</h2>'+
-      '<div style="font-size:56px; margin:6px 0;">💦🐛💦</div>'+
-      '<div class="desc">あとちょっとだった！ もういちど ちょうせんだ！<br>（ラボすけは まちくたびれて あくびしてる…いまが チャンス！）</div>'+
-      '<button class="big-btn" id="retryBtn">もういちど！</button></div>';
+    ov.innerHTML=rb('<div class="panel"><h2 style="color:#4aa3ff;">惜{お}しい…！</h2>'+
+      '<div style="font-size:46px; margin:6px 0;">💦</div>'+
+      '<div class="desc">あと少{すこ}しだった。もう一度{いちど}挑戦{ちょうせん}しよう。<br>（ラボすけは待{ま}ちくたびれて あくびをしている）</div>'+
+      '<button class="big-btn" id="retryBtn">もう一度{いちど}</button></div>');
     $("#retryBtn").addEventListener("click",()=>showBattleIntro(type, battleNo, newIdx));
   }
 }
@@ -1302,13 +1320,13 @@ function runFinale(){
   for(let i=0;i<24;i++){
     stars+='<div class="fw-star" style="left:'+(Math.random()*96)+'%;top:'+(Math.random()*55)+'%;animation-delay:'+(Math.random()*2)+'s">✦</div>';
   }
-  ov.innerHTML='<div class="panel"><h2>🎆 なつまつり だーー！！</h2>'+
-    '<div class="desc">さいきょうキング ＆ しゅくだいコンプリートの おいわいだ！<br>'+
-    '<b>よぞらを タップ</b>して はなびを うちあげよう！（あと <span id="fwLeft" style="color:#ff7043;font-size:19px;">10</span> はつ）</div>'+
+  ov.innerHTML=rb('<div class="panel"><h2>夏祭{なつまつ}り</h2>'+
+    '<div class="desc">最強{さいきょう}への進化{しんか}と、宿題{しゅくだい}完了{かんりょう}のお祝{いわ}い。<br>'+
+    '<b>夜空{よぞら}をタップ</b>して花火{はなび}を打{う}ち上{あ}げよう。（残{のこ}り <span id="fwLeft" style="color:#e2653c;font-size:18px;">10</span> 発{はつ}）</div>'+
     '<div class="stage-box night" id="fwBox">'+stars+
       '<div class="runner" style="left:16%;bottom:2px;">'+miniMe("gFm",84)+'</div>'+
       '<div class="runner" style="right:16%;bottom:2px;">'+miniRiv("gFr",84)+'</div>'+
-    '</div></div>';
+    '</div></div>');
   const box=$("#fwBox");
   let left=10, finished=false;
   function burst(x,y,big){
@@ -1349,11 +1367,11 @@ function runFinale(){
         setTimeout(()=>{
           const msg=document.createElement("div");
           msg.className="fw-msg";
-          msg.innerHTML="たのしかったね！<br>まだまだ なつのあそびを<br>いっぱい たのしもう！🌻";
+          msg.innerHTML=rb("よくやりきったね。<br>夏{なつ}はまだまだこれから。");
           box.appendChild(msg);
           SFX.fanfare(); confetti(120);
           const btn=document.createElement("button");
-          btn.className="big-btn"; btn.textContent="おわり";
+          btn.className="big-btn"; btn.innerHTML=rb("終{お}わる");
           ov.querySelector(".panel").appendChild(btn);
           btn.addEventListener("click",()=>{
             S.finaleDone=true; save();
@@ -1367,29 +1385,25 @@ function runFinale(){
 
 /* ================= タスクせってい画面 ================= */
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
-/* 「漢字{かんじ}」→ <ruby>漢字<rt>かんじ</rt></ruby> に変換（ふりがな表示） */
-function rubi(s){
-  return esc(s)
-    .replace(/([\u3005\u4E00-\u9FFF\uF900-\uFAFF]+)\{([^{}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')
-    .replace(/[{}]/g,"");
-}
+/* ユーザー入力を含む文字列のルビ変換（エスケープしてから変換） */
+function rubi(s){ return rb(esc(s)).replace(/[{}]/g,""); }
 let uidCounter=0;
 function uid(p){ return p+Date.now().toString(36)+(uidCounter++); }
 function dailyRowHTML(t){
   return '<div class="setup-row" data-id="'+esc(t.id)+'">'+
     '<button class="emoji-pick">'+t.emoji+'</button>'+
-    '<input class="nm" value="'+esc(t.name)+'" maxlength="40" placeholder="タスクのなまえ">'+
-    '<button class="del-btn" title="けす">✖</button></div>';
+    '<input class="nm" value="'+esc(t.name)+'" maxlength="40" placeholder="タスク名（例：音読）">'+
+    '<button class="del-btn" title="削除">✖</button></div>';
 }
 function hwRowHTML(h){
   const inf=(h.max===0);
   return '<div class="setup-row" data-id="'+esc(h.id)+'">'+
     '<button class="emoji-pick">'+h.emoji+'</button>'+
-    '<input class="nm" value="'+esc(h.name)+'" maxlength="40" placeholder="しゅくだいのなまえ">'+
-    '<input class="mx" type="number" min="1" max="999" value="'+(inf?10:h.max)+'"'+(inf?' disabled':'')+' title="もくひょうのかず">'+
-    '<input class="un" value="'+esc(h.unit||"かい")+'" maxlength="4" placeholder="たんい">'+
-    '<button class="inf-btn'+(inf?" on":"")+'" title="むげんモード">♾️</button>'+
-    '<button class="del-btn" title="けす">✖</button></div>';
+    '<input class="nm" value="'+esc(h.name)+'" maxlength="40" placeholder="宿題名（例：読書）">'+
+    '<input class="mx" type="number" min="1" max="999" value="'+(inf?10:h.max)+'"'+(inf?' disabled':'')+' title="目標の数">'+
+    '<input class="un" value="'+esc(h.unit||"回")+'" maxlength="4" placeholder="単位">'+
+    '<button class="inf-btn'+(inf?" on":"")+'" title="制限なし">♾️</button>'+
+    '<button class="del-btn" title="削除">✖</button></div>';
 }
 function openEmojiPalette(targetBtn){
   closeEmojiPalette();
@@ -1412,31 +1426,34 @@ function closeEmojiPalette(){ const p=$("#emojiPal"); if(p) p.remove(); document
 function showSetup(first){
   if(busy) return;
   const ov=$("#overlay"); ov.classList.remove("hidden");
-  ov.innerHTML='<div class="panel scrolly"><h2>⚙️ タスクせってい</h2>'+
-    '<div class="desc">'+(first?"はじめまして！まいにち がんばるタスクを きめよう！<br>":"")+
-    'えもじを タップすると <b>すきな えもじを えらべる</b>よ！タスクは じゆうに ふやせる・けせるよ。<br>'+
-    '「音読{おんどく}」のように <b>漢字{ふりがな}</b> と かくと ふりがなが つくよ！</div>'+
-    '<div class="setup-h">🗓️ なつやすみの きかん</div>'+
+  ov.innerHTML=rb('<div class="panel scrolly"><h2>タスク設定{せってい}</h2>'+
+    '<div class="desc">'+(first?"毎日{まいにち}取{と}り組{く}むタスクを決{き}めよう。<br>":"")+
+    '絵文字{えもじ}をタップすると<b>変更{へんこう}</b>できます。タスクは自由{じゆう}に追加{ついか}・削除{さくじょ}できます。<br>'+
+    '名前{なまえ}を「音読&#123;おんどく&#125;」のように書{か}くと、ふりがなが付{つ}きます。</div>'+
+    '<div class="setup-h">夏休{なつやす}みの期間{きかん}</div>'+
     '<div class="setup-row">'+
-      '<span style="font-weight:800;font-size:14px;">はじまり</span>'+
+      '<span style="font-weight:800;font-size:14px;">開始{かいし}</span>'+
       '<input type="date" id="vacStartIn" value="'+esc(S.vacStart)+'">'+
-      '<span style="font-weight:800;font-size:14px;">おわり</span>'+
+      '<span style="font-weight:800;font-size:14px;">終了{しゅうりょう}</span>'+
       '<input type="date" id="vacEndIn" value="'+esc(S.vacEnd)+'">'+
     '</div>'+
-    '<div class="setup-h">📅 まいにちのタスク（まいにち リセットされるよ）</div>'+
-    '<div id="setDaily">'+S.tasksDef.map(dailyRowHTML).join("")+'</div>'+
-    '<button class="add-btn" id="addDaily">＋ まいにちのタスクを ふやす</button>'+
-    '<div class="setup-h">📚 なつやすみのしゅくだい（もくひょうのかず と たんいも きめられる・♾️は むげん）</div>'+
-    '<div id="setHw">'+S.hwDef.map(hwRowHTML).join("")+'</div>'+
-    '<button class="add-btn" id="addHw">＋ しゅくだいを ふやす</button>'+
-    '<button class="big-btn" id="setupSave">これで スタート！</button></div>';
+    '<div class="setup-h">毎日{まいにち}のタスク（毎日{まいにち}リセットされます）</div>'+
+    '<div id="setDaily"></div>'+
+    '<button class="add-btn" id="addDaily">＋ 毎日{まいにち}のタスクを追加{ついか}</button>'+
+    '<div class="setup-h">夏休{なつやす}みの宿題{しゅくだい}（目標{もくひょう}の数{かず}と単位{たんい}を設定{せってい}。♾️は制限{せいげん}なし）</div>'+
+    '<div id="setHw"></div>'+
+    '<button class="add-btn" id="addHw">＋ 宿題{しゅくだい}を追加{ついか}</button>'+
+    '<button class="big-btn" id="setupSave">この内容{ないよう}で始{はじ}める</button></div>');
+  /* 入力欄を含む行は rb() を通さずに挿入する（value属性が壊れるため） */
+  $("#setDaily").innerHTML=S.tasksDef.map(dailyRowHTML).join("");
+  $("#setHw").innerHTML=S.hwDef.map(hwRowHTML).join("");
   ov.addEventListener("click",function handler(e){
     const row=e.target.closest(".setup-row");
     if(e.target.classList.contains("emoji-pick")){ openEmojiPalette(e.target); e.stopPropagation(); }
     else if(e.target.classList.contains("del-btn")){
       const box=row.parentElement;
       if(box.children.length>1){ row.remove(); SFX.tick(); }
-      else toast("さいごの1つは けせないよ！",1500);
+      else toast("最後{さいご}の1つは削除{さくじょ}できません",1500);
     }
     else if(e.target.classList.contains("inf-btn")){
       e.target.classList.toggle("on");
@@ -1445,12 +1462,12 @@ function showSetup(first){
     }
   });
   $("#addDaily").addEventListener("click",()=>{
-    if($("#setDaily").children.length>=10){ toast("タスクは 10こまで！",1500); return; }
+    if($("#setDaily").children.length>=10){ toast("タスクは10個{こ}までです",1500); return; }
     $("#setDaily").insertAdjacentHTML("beforeend",dailyRowHTML({id:uid("d"),name:"",emoji:EMOJIS[Math.floor(Math.random()*EMOJIS.length)]}));
     SFX.pop();
   });
   $("#addHw").addEventListener("click",()=>{
-    if($("#setHw").children.length>=10){ toast("しゅくだいは 10こまで！",1500); return; }
+    if($("#setHw").children.length>=10){ toast("宿題{しゅくだい}は10個{こ}までです",1500); return; }
     $("#setHw").insertAdjacentHTML("beforeend",hwRowHTML({id:uid("h"),name:"",emoji:EMOJIS[Math.floor(Math.random()*EMOJIS.length)],max:10,unit:"かい"}));
     SFX.pop();
   });
@@ -1463,10 +1480,10 @@ function showSetup(first){
     S.hwDef=[...ov.querySelectorAll("#setHw .setup-row")].map((r,i)=>{
       const inf=r.querySelector(".inf-btn").classList.contains("on");
       const mx=inf?0:Math.min(999,Math.max(1,parseInt(r.querySelector(".mx").value,10)||1));
-      const un=(r.querySelector(".un").value.trim()||"かい").slice(0,4);
+      const un=(r.querySelector(".un").value.trim()||"回").slice(0,4);
       return {
         id:r.dataset.id,
-        name:(r.querySelector(".nm").value.trim()||"しゅくだい"+(i+1)).slice(0,40),
+        name:(r.querySelector(".nm").value.trim()||"宿題"+(i+1)).slice(0,40),
         emoji:r.querySelector(".emoji-pick").textContent,
         max:mx, unit:un, btn:"+1"+un
       };
@@ -1479,7 +1496,7 @@ function showSetup(first){
     if(parseYMD(S.vacEnd)<parseYMD(S.vacStart)) S.vacEnd=S.vacStart;
     S.setupDone=true; save(); renderTasks(); renderCalendar(); SFX.pop(); closeEmojiPalette();
     ov.classList.add("hidden"); ov.innerHTML="";
-    if(first) setTimeout(()=>toast("🥚 タスクをやって たまごを そだてよう！",3000),400);
+    if(first) setTimeout(()=>toast("タスクを完了{かんりょう}して卵{たまご}を育{そだ}てよう",3000),400);
   });
 }
 $("#setupBtn").addEventListener("click",()=>{
