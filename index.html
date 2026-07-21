@@ -17,15 +17,6 @@
 <meta name="apple-mobile-web-app-title" content="ラボ・クエスト">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<!-- Google Analytics（GA4）
-     ↓↓ 2ヶ所の「G-EPDHS4YRLT」を、自分の測定IDに置きかえてください ↓↓ -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EPDHS4YRLT"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-EPDHS4YRLT');
-</script>
 <style>
 :root{
   --red:#ff6b81; --yellow:#ffd93d; --blue:#5f7cff; --orange:#ff9f43;
@@ -385,6 +376,34 @@ ruby rt{font-size:.48em; font-weight:600; color:#8b98a2; letter-spacing:0;}
   text-align:center; font-size:25px; font-weight:900; color:#fff; line-height:1.8;
   text-shadow:0 3px 14px rgba(0,0,0,.7); z-index:8; animation:popIn .6s; pointer-events:none;
 }
+/* ===== プレイヤー切りかえ ===== */
+.prof-btn{
+  position:absolute; top:14px; left:16px; border:none; cursor:pointer;
+  background:rgba(255,255,255,.26); color:#fff; font-family:inherit;
+  font-weight:800; font-size:14px; border-radius:999px; padding:9px 15px;
+  display:flex; align-items:center; gap:7px; max-width:42%;
+  transition:transform .12s, background .15s;
+}
+.prof-btn:active{transform:scale(.94);}
+.prof-btn .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.prof-row{
+  display:flex; align-items:center; gap:8px; margin:8px 0;
+  padding:8px; border-radius:12px; border:2px solid #e3edf2; background:#fff;
+}
+.prof-row.current{border-color:#57b9ff; background:#f2faff;}
+.prof-row input.nm{
+  flex:1; min-width:0; font-family:inherit; font-size:16px; font-weight:700; color:var(--ink);
+  border:2px solid #dfe8ee; border-radius:10px; padding:10px 12px; outline:none; background:#fff;
+}
+.prof-row input.nm:focus{border-color:#57b9ff;}
+.use-btn{
+  border:none; font-family:inherit; font-weight:800; font-size:13.5px; color:#fff;
+  background:#57b9ff; border-radius:9px; padding:10px 14px; cursor:pointer; flex-shrink:0;
+}
+.use-btn.on{background:#dbe6ed; color:#7d8a94; cursor:default;}
+@media(max-width:700px){
+  .prof-btn{font-size:12.5px; padding:7px 12px; top:11px; left:10px; max-width:38%;}
+}
 #resetBtn{
   position:fixed; right:10px; bottom:10px; border:none; background:rgba(255,255,255,.6);
   color:#9aa7b0; font-family:inherit; font-size:12px; border-radius:8px; padding:6px 12px; cursor:pointer;
@@ -397,6 +416,7 @@ footer{height:60px;}
 <header class="hero">
   <h1>ラボ・クエスト</h1>
   <p><ruby>夏休<rt>なつやす</rt></ruby>み<ruby>育成<rt>いくせい</rt></ruby>バトル</p>
+  <button id="profBtn" class="prof-btn" title="プレイヤーを切りかえる"><span id="profEmoji">🦖</span><span class="nm" id="profName"></span></button>
   <button id="muteBtn" class="icon-btn" title="音">🔊</button>
   <button id="setupBtn" class="icon-btn" style="right:70px" title="設定">⚙️</button>
 </header>
@@ -460,7 +480,41 @@ footer{height:60px;}
 "use strict";
 /* ================= コア：定義・状態・タスク・カレンダー ================= */
 const $ = s => document.querySelector(s);
-const KEY = "natsuyasumin_v4";
+
+/* ================= プレイヤー（きょうだい共有）=================
+   1台の端末に複数のプレイヤーを保存できる。
+   記録はプレイヤーごとに別のキーで localStorage に保存される。      */
+const PKEY  = "laboquest_profiles";       // プレイヤー一覧
+const SPRE  = "laboquest_save_";          // 各プレイヤーの記録キーの接頭辞
+const MAX_PROFILES = 6;
+const PROF_EMOJIS = ["🦖","🦄","🐙","👾","🤖","🍄","🚀","⚽","🌈","💎","🔥","⭐","🍉","🍑","🥝","🍇"];
+
+function loadProfiles(){
+  try{
+    const raw=localStorage.getItem(PKEY);
+    if(raw){
+      const p=JSON.parse(raw);
+      if(p && Array.isArray(p.list) && p.list.length){
+        if(!p.list.some(x=>x.id===p.current)) p.current=p.list[0].id;
+        return p;
+      }
+    }
+  }catch(e){}
+  /* 初回、または旧バージョンからの移行 */
+  const id="p"+Date.now().toString(36);
+  const P={list:[{id:id,name:"プレイヤー1",emoji:"🦖"}],current:id};
+  try{
+    const old=localStorage.getItem("natsuyasumin_v4");   // 旧単一データを引き継ぐ
+    if(old) localStorage.setItem(SPRE+id, old);
+    localStorage.setItem(PKEY,JSON.stringify(P));
+  }catch(e){}
+  return P;
+}
+function saveProfiles(){ try{ localStorage.setItem(PKEY,JSON.stringify(PROF)); }catch(e){} }
+function currentProfile(){ return PROF.list.find(x=>x.id===PROF.current) || PROF.list[0]; }
+
+let PROF = loadProfiles();
+let KEY  = SPRE + PROF.current;
 
 const EMOJI_COLORS={
   "🍉":"#ff6b81","🍋":"#ffd93d","🫐":"#5f7cff","🌻":"#ff9f43","🍧":"#4dd0e1","🍇":"#9c6ade","🍑":"#ff8fab","🥝":"#7bc86c",
@@ -760,9 +814,105 @@ function renderBars(){
 
 /* ---------- リセット ---------- */
 $("#resetBtn").addEventListener("click",()=>{
-  if(confirm("最初からやり直しますか？（記録は消えます）")){
+  if(confirm("「"+currentProfile().name+"」の記録を消して、最初からやり直しますか？\n他のプレイヤーの記録は残ります。")){
     localStorage.removeItem(KEY); location.reload();
   }
+});
+
+/* ================= プレイヤーの切りかえ画面 ================= */
+function renderProfBtn(){
+  const c=currentProfile();
+  $("#profEmoji").textContent=c.emoji;
+  $("#profName").textContent=c.name;
+}
+function switchProfile(id){
+  if(id===PROF.current) return;
+  save();                                   // いまの記録を保存してから切りかえる
+  PROF.current=id; saveProfiles();
+  KEY=SPRE+id;
+  S=load();
+  busy=false; natsuoMood="sleep"; natsuoLine="";
+  clearBattle();
+  const ov=$("#overlay"); ov.classList.add("hidden"); ov.innerHTML="";
+  closeEmojiPalette();
+  renderProfBtn(); renderCalendar(); renderTasks(); renderBars();
+  $("#scene").innerHTML=""; renderScene();
+  checkMoreStageUp();
+  if(!S.setupDone) showSetup(true);
+  else toast("「"+currentProfile().name+"」に切{き}りかえました",2000);
+}
+function profRowHTML(p){
+  const cur=(p.id===PROF.current);
+  return '<div class="prof-row'+(cur?" current":"")+'" data-id="'+esc(p.id)+'">'+
+    '<button class="emoji-pick">'+p.emoji+'</button>'+
+    '<input class="nm" value="'+esc(p.name)+'" maxlength="12" placeholder="名前">'+
+    '<button class="use-btn'+(cur?" on":"")+'">'+(cur?"使用中":"使う")+'</button>'+
+    (PROF.list.length>1?'<button class="del-btn" title="削除">✖</button>':"")+
+    '</div>';
+}
+function renderProfList(){
+  $("#profList").innerHTML=PROF.list.map(profRowHTML).join("");
+}
+/* 入力中の名前・絵文字を PROF に反映する */
+function commitProfEdits(){
+  [...document.querySelectorAll("#profList .prof-row")].forEach(r=>{
+    const p=PROF.list.find(x=>x.id===r.dataset.id);
+    if(!p) return;
+    p.name=(r.querySelector(".nm").value.trim()||"プレイヤー").slice(0,12);
+    p.emoji=r.querySelector(".emoji-pick").textContent;
+  });
+  saveProfiles(); renderProfBtn();
+}
+function showProfiles(){
+  if(busy) return;
+  const ov=$("#overlay"); ov.classList.remove("hidden");
+  ov.innerHTML=rb('<div class="panel scrolly"><h2>プレイヤーの切{き}りかえ</h2>'+
+    '<div class="desc">1台{だい}の端末{たんまつ}を、きょうだいで使{つか}い分{わ}けられます。'+
+    'タスクの設定{せってい}も記録{きろく}も、プレイヤーごとに別々{べつべつ}に保存{ほぞん}されます。<br>'+
+    '名前{なまえ}の欄{らん}をタップすると書{か}きかえられます。</div>'+
+    '<div id="profList"></div>'+
+    '<button class="add-btn" id="addProf">＋ プレイヤーを追加{ついか}</button>'+
+    '<button class="big-btn" id="profClose">閉{と}じる</button></div>');
+  renderProfList();
+  ov.querySelector(".panel").addEventListener("click",e=>{
+    const row=e.target.closest(".prof-row");
+    if(e.target.classList.contains("emoji-pick")){
+      openEmojiPalette(e.target, PROF_EMOJIS); e.stopPropagation(); return;
+    }
+    if(e.target.classList.contains("use-btn") && row){
+      commitProfEdits(); switchProfile(row.dataset.id); return;
+    }
+    if(e.target.classList.contains("del-btn") && row){
+      const p=PROF.list.find(x=>x.id===row.dataset.id);
+      if(PROF.list.length<=1) return;
+      if(!confirm("「"+p.name+"」を削除しますか？\nこのプレイヤーの記録は元にもどせません。")) return;
+      try{ localStorage.removeItem(SPRE+p.id); }catch(err){}
+      PROF.list=PROF.list.filter(x=>x.id!==p.id);
+      const wasCurrent=(PROF.current===p.id);
+      if(wasCurrent) PROF.current=PROF.list[0].id;
+      saveProfiles();
+      if(wasCurrent){ KEY=SPRE+PROF.current; S=load(); renderProfBtn(); renderCalendar(); renderTasks(); renderBars(); $("#scene").innerHTML=""; renderScene(); }
+      renderProfList(); SFX.tick();
+      return;
+    }
+  });
+  $("#addProf").addEventListener("click",()=>{
+    commitProfEdits();
+    if(PROF.list.length>=MAX_PROFILES){ toast("プレイヤーは"+MAX_PROFILES+"人{にん}までです",1800); return; }
+    const used=PROF.list.map(x=>x.emoji);
+    const em=PROF_EMOJIS.find(e=>!used.includes(e))||PROF_EMOJIS[0];
+    const id="p"+Date.now().toString(36)+PROF.list.length;
+    PROF.list.push({id:id,name:"プレイヤー"+(PROF.list.length+1),emoji:em});
+    saveProfiles(); renderProfList(); SFX.pop();
+  });
+  $("#profClose").addEventListener("click",()=>{
+    commitProfEdits(); closeEmojiPalette();
+    ov.classList.add("hidden"); ov.innerHTML=""; SFX.tick();
+  });
+}
+$("#profBtn").addEventListener("click",()=>{
+  if(busy || !$("#overlay").classList.contains("hidden")) return;
+  showProfiles();
 });
 
 /* ================= キャラクター描画 & シーン ================= */
@@ -1405,11 +1555,11 @@ function hwRowHTML(h){
     '<button class="inf-btn'+(inf?" on":"")+'" title="制限なし">♾️</button>'+
     '<button class="del-btn" title="削除">✖</button></div>';
 }
-function openEmojiPalette(targetBtn){
+function openEmojiPalette(targetBtn, list){
   closeEmojiPalette();
   const pal=document.createElement("div");
   pal.className="emoji-palette"; pal.id="emojiPal";
-  pal.innerHTML=EMOJIS.map(e=>'<button>'+e+'</button>').join("");
+  pal.innerHTML=(list||EMOJIS).map(e=>'<button>'+e+'</button>').join("");
   document.body.appendChild(pal);
   pal.addEventListener("click",e=>{
     if(e.target.tagName==="BUTTON"){
@@ -1430,6 +1580,8 @@ function showSetup(first){
     '<div class="desc">'+(first?"毎日{まいにち}取{と}り組{く}むタスクを決{き}めよう。<br>":"")+
     '絵文字{えもじ}をタップすると<b>変更{へんこう}</b>できます。タスクは自由{じゆう}に追加{ついか}・削除{さくじょ}できます。<br>'+
     '名前{なまえ}を「音読&#123;おんどく&#125;」のように書{か}くと、ふりがなが付{つ}きます。</div>'+
+    '<div class="setup-h">プレイヤー名{めい}</div>'+
+    '<div id="setProf"></div>'+
     '<div class="setup-h">夏休{なつやす}みの期間{きかん}</div>'+
     '<div class="setup-row">'+
       '<span style="font-weight:800;font-size:14px;">開始{かいし}</span>'+
@@ -1445,11 +1597,18 @@ function showSetup(first){
     '<button class="add-btn" id="addHw">＋ 宿題{しゅくだい}を追加{ついか}</button>'+
     '<button class="big-btn" id="setupSave">この内容{ないよう}で始{はじ}める</button></div>');
   /* 入力欄を含む行は rb() を通さずに挿入する（value属性が壊れるため） */
+  const cp=currentProfile();
+  $("#setProf").innerHTML='<div class="setup-row">'+
+    '<button class="emoji-pick" id="profEmojiPick">'+cp.emoji+'</button>'+
+    '<input class="nm" id="profNameIn" value="'+esc(cp.name)+'" maxlength="12" placeholder="名前（例：たろう）">'+
+    '</div>';
   $("#setDaily").innerHTML=S.tasksDef.map(dailyRowHTML).join("");
   $("#setHw").innerHTML=S.hwDef.map(hwRowHTML).join("");
-  ov.addEventListener("click",function handler(e){
+  ov.querySelector(".panel").addEventListener("click",function handler(e){
     const row=e.target.closest(".setup-row");
-    if(e.target.classList.contains("emoji-pick")){ openEmojiPalette(e.target); e.stopPropagation(); }
+    if(e.target.classList.contains("emoji-pick")){
+      openEmojiPalette(e.target, e.target.id==="profEmojiPick"?PROF_EMOJIS:null); e.stopPropagation();
+    }
     else if(e.target.classList.contains("del-btn")){
       const box=row.parentElement;
       if(box.children.length>1){ row.remove(); SFX.tick(); }
@@ -1489,6 +1648,11 @@ function showSetup(first){
       };
     });
     S.hwDef.forEach(h=>{ if(S.hw[h.id]==null) S.hw[h.id]=0; });
+    /* プレイヤー名・絵文字 */
+    const cpr=currentProfile();
+    cpr.name=($("#profNameIn").value.trim()||cpr.name).slice(0,12);
+    cpr.emoji=$("#profEmojiPick").textContent;
+    saveProfiles(); renderProfBtn();
     /* なつやすみの きかん */
     const vs=$("#vacStartIn").value, ve=$("#vacEndIn").value;
     if(/^\d{4}-\d{2}-\d{2}$/.test(vs)) S.vacStart=vs;
@@ -1513,6 +1677,7 @@ if("serviceWorker" in navigator){
 
 /* ================= 起動 ================= */
 document.addEventListener("pointerdown",function initAudio(){ ac(); document.removeEventListener("pointerdown",initAudio); });
+renderProfBtn();
 renderCalendar(); renderTasks(); renderBars(); renderScene();
 checkMoreStageUp();
 if(!S.setupDone) showSetup(true);
